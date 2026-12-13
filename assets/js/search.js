@@ -6,6 +6,7 @@
   var script = document.currentScript;
   var input = document.getElementById("search-input");
   var results = document.getElementById("results-container");
+  var status = document.getElementById("search-status");
   if (!input || !results) return;
 
   var recipes = [];
@@ -22,10 +23,19 @@
   function render(query) {
     results.textContent = "";
     var terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (terms.length === 0) return;
+    if (terms.length === 0) {
+      if (status) status.textContent = "";
+      return;
+    }
     var found = recipes.filter(function (r) { return matches(r, terms); }).slice(0, 50);
+    if (status) {
+      status.textContent = found.length === 1
+        ? "1 recipe found."
+        : found.length + " recipes found.";
+    }
     if (found.length === 0) {
       var none = document.createElement("li");
+      none.className = "no-results";
       none.textContent = "No recipes found.";
       results.appendChild(none);
       return;
@@ -41,4 +51,8 @@
   }
 
   input.addEventListener("input", function () { render(input.value); });
+  var form = input.closest("form");
+  if (form) {
+    form.addEventListener("submit", function (event) { event.preventDefault(); });
+  }
 })();

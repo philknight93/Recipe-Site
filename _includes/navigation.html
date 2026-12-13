@@ -1,7 +1,10 @@
-<nav aria-label="Site">
-    {% for item in site.data.navigation %}
-    <span>
-    <a href="{{ item.link | relative_url }}"{% if page.url == item.link %} class="current" aria-current="page"{% endif %}>{{ item.name }}</a>
-    </span>
-    {% endfor %}
-</nav>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Site">
+    <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">🍳</span> Recipe Site</a>
+    <ul class="nav-links">
+      {% for item in site.data.navigation %}
+      <li><a href="{{ item.link | relative_url }}"{% if page.url == item.link %} class="current" aria-current="page"{% endif %}>{{ item.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

@@ -14,11 +14,13 @@
     {% endif %}
   {% endfor %}
   {% if matches.size > 0 %}
-  <h2>{% if category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %}</h2>
-  <ul>
-    {% for recipe in matches %}
-    <li><a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a></li>
-    {% endfor %}
-  </ul>
+  <section class="category">
+    <h2>{% if category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %}</h2>
+    <ul class="recipe-grid">
+      {% for recipe in matches %}
+      <li><a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
   {% endif %}
 {% endfor %}

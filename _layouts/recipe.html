@@ -1,24 +1,30 @@
 ---
 layout: default
 ---
+<article class="recipe">
 <h1>{{ page.title }}</h1>
 
 {% if page.description and page.description != "" %}
-<p class="recipe-meta">{{ page.description }}</p>
+<p class="description">{{ page.description }}</p>
 {% endif %}
 
-{% if page.yield and page.yield != "" %}
-<p class="recipe-meta"><strong>Yield:</strong> {{ page.yield }}</p>
-{% endif %}
-
-{% if page.source contains 'http' and page.source contains 'maangchi' %}
-<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Maangchi!</a></p>
-{% elsif page.source contains 'http' and page.source contains 'hellofresh' %}
-<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Hello Fresh</a></p>
-{% elsif page.source contains 'http' %}
-<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Link</a></p>
-{% elsif page.source and page.source != "" %}
-<p class="recipe-meta"><strong>Source:</strong> {{ page.source }}</p>
+{% assign has_yield = false %}{% if page.yield and page.yield != "" %}{% assign has_yield = true %}{% endif %}
+{% assign has_source = false %}{% if page.source and page.source != "" %}{% assign has_source = true %}{% endif %}
+{% if has_yield or has_source %}
+<ul class="meta-chips">
+  {% if page.yield and page.yield != "" %}
+  <li><strong>Yield:</strong> {{ page.yield }}</li>
+  {% endif %}
+  {% if page.source contains 'http' and page.source contains 'maangchi' %}
+  <li><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Maangchi!</a></li>
+  {% elsif page.source contains 'http' and page.source contains 'hellofresh' %}
+  <li><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Hello Fresh</a></li>
+  {% elsif page.source contains 'http' %}
+  <li><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Link</a></li>
+  {% elsif page.source and page.source != "" %}
+  <li><strong>Source:</strong> {{ page.source }}</li>
+  {% endif %}
+</ul>
 {% endif %}
 
 {{ content }}
@@ -30,14 +36,23 @@ layout: default
 </div>
 {% endif %}
 
+{% if page.tags contains 'family' or page.tags contains 'tp' %}
+<p class="back-links">
 {% if page.tags contains 'family' %}
-<p>Back to <a href="{{ '/recipebook.html' | relative_url }}">Knight Family Cook Book</a></p>
+Back to <a href="{{ '/recipebook.html' | relative_url }}">Knight Family Cook Book</a>
 {% endif %}
 {% if page.tags contains 'tp' %}
-<p>Back to <a href="{{ '/tp.html' | relative_url }}">Travis &amp; Phil's Favorites</a></p>
+Back to <a href="{{ '/tp.html' | relative_url }}">Travis &amp; Phil's Favorites</a>
 {% endif %}
-<p class="recipe-meta">Tags: {{ page.tags | array_to_sentence_string }}</p>
-<p class="recipe-meta">Something wrong? Send feedback <a href="mailto:phil.knight.93+RecipeSite@gmail.com?subject={{ 'Recipe Feedback: ' | append: page.title | url_encode }}">here</a></p>
+</p>
+{% endif %}
+
+{% if page.tags and page.tags.size > 0 %}
+<ul class="tag-list" aria-label="Tags">
+  {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+</ul>
+{% endif %}
+</article>
 
 <script type="application/ld+json">
 {

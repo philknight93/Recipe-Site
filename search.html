@@ -2,10 +2,13 @@
 title: Search
 layout: default
 ---
-<h1>{{ page.title }}</h1>
-<div id="search-container">
+<div class="search-box">
+  <h1>{{ page.title }}</h1>
+  <form role="search" action="{{ '/search.html' | relative_url }}" method="get">
     <label for="search-input">Search for recipes</label>
-    <input type="search" id="search-input" placeholder="Search for recipes..." autocomplete="off">
-    <ul id="results-container"></ul>
+    <input type="search" id="search-input" name="q" placeholder="Search for recipes..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </form>
+  <p class="search-status" id="search-status" aria-live="polite"></p>
+  <ul id="results-container"></ul>
 </div>
 <script src="{{ '/assets/js/search.js' | relative_url }}" data-search-json="{{ '/search.json' | relative_url }}" defer></script>
