@@ -1,7 +1,7 @@
 ---
 title: Jam Cake (Sue)
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Sue White
 yield: 
 ---

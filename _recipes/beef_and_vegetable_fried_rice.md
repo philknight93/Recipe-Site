@@ -1,7 +1,7 @@
 ---
 title: Beef and Vegetable Fried Rice
 description: 
-tags: family entree
+tags: [family, entree]
 source: Barbara Rearden
 yield: 
 ---

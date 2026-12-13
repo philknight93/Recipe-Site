@@ -1,7 +1,7 @@
 ---
 title: Eggnog
 description: 
-tags: family dessert drink
+tags: [family, dessert, drink]
 source: Barbara Rearden
 yield: 
 ---

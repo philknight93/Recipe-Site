@@ -1,7 +1,7 @@
 ---
 title: Instant Pot Creamy Basil Chicken and Tortellini
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.365daysofcrockpot.com/instant-pot-creamy-basil-chicken-and-tortellini/
 yield: 
 youtube:

@@ -1,7 +1,7 @@
 ---
 title: Goop
 description: 
-tags: family dessert tp
+tags: [family, dessert, tp]
 source: 
 yield: 
 ---

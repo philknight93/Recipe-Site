@@ -1,7 +1,7 @@
 ---
 title: Rice Crispy Treats (Coventional Method)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: 
 yield: 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Taco Casserole (Conventional Method)
 description: 
-tags: family entree
+tags: [family, entree]
 source: 
 yield: 
 ---

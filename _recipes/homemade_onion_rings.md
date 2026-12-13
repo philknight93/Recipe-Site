@@ -1,7 +1,7 @@
 ---
 title: Homemade onion rings
 description: 
-tags: family snack draft
+tags: [family, snack, draft]
 source: 
 yield: 
 ---

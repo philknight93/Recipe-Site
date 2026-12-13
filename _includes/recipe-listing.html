@@ -1,0 +1,24 @@
+{% comment %}
+  Shared category listing. Parameters:
+    recipes: the recipe collection (or filtered subset) to list.
+  Drafts are always excluded. Categories with no matching recipes are skipped.
+{% endcomment %}
+{% assign categories = "entree,side,dessert,sugarfree,snack,drink" | split: "," %}
+{% for category in categories %}
+  {% assign matches = "" | split: "" %}
+  {% for recipe in include.recipes %}
+    {% if recipe.tags contains category %}
+      {% unless recipe.tags contains 'draft' %}
+        {% assign matches = matches | push: recipe %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% if matches.size > 0 %}
+  <h2>{% if category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %}</h2>
+  <ul>
+    {% for recipe in matches %}
+    <li><a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+{% endfor %}

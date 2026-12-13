@@ -1,7 +1,7 @@
 ---
 title: Knight Family Punch
 description: 
-tags: family drink
+tags: [family, drink]
 source: 
 yield: 
 ---

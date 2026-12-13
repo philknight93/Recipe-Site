@@ -1,7 +1,7 @@
 ---
 title: STP
 description: Sausage Tomatoes & Potatoes
-tags: family entree tp
+tags: [family, entree, tp]
 source: Lenora Knight
 yield: 
 ---

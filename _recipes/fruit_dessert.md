@@ -1,7 +1,7 @@
 ---
 title: Fruit Dessert
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: 
 yield: 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Butterfinger Cake
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: 
 yield: 
 ---

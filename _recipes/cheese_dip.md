@@ -1,7 +1,7 @@
 ---
 title: Cheese Dip
 description: velveeta...yum
-tags: family snack
+tags: [family, snack]
 source: Alice Belew
 yield: 
 ---

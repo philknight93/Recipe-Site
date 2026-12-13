@@ -1,7 +1,7 @@
 ---
 title: Mammaw's Cobbler
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Marie Probus
 yield: 
 ---

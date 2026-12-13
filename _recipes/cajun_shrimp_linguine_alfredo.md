@@ -1,7 +1,7 @@
 ---
 title: Cajun Shrimp Linguine Alfredo
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.easyyummycookery.com/2014/09/linguine-alfredo-with-cajun-shrimp.html
 yield: 
 youtube:

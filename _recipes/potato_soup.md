@@ -1,7 +1,7 @@
 ---
 title: Potato Soup
 description: 
-tags: family dinner
+tags: [family, dinner]
 source: Leslie Sargeant
 yield: 
 ---

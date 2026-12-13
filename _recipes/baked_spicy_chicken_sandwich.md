@@ -1,7 +1,7 @@
 ---
 title: Baked Spicy Chicken Sandwich
 description: 
-tags: entree tp
+tags: [entree, tp]
 source: https://www.budgetbytes.com/baked-spicy-chicken-sandwiches/
 yield: 4 to 5 servings
 ---

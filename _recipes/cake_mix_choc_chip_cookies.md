@@ -1,7 +1,7 @@
 ---
 title: Cake Mix Chocolate Chip Cookies
 description: A very cakey cookie made from a yellow cake mix
-tags: family dessert
+tags: [family, dessert]
 source: Phil Knight
 yield: 6 dozen cookies
 ---

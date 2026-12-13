@@ -1,7 +1,7 @@
 ---
 title: Shepherd's Pie
 description: 
-tags: entree tp
+tags: [entree, tp]
 source: https://www.thecookingfoodie.com/recipe/Shepherds-Pie-Recipe
 yield: 4 servings
 ---

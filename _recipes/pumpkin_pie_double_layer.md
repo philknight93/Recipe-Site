@@ -1,7 +1,7 @@
 ---
 title: Pumpkin Pie (Double Layer)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Barbara Rearden
 yield: 
 ---

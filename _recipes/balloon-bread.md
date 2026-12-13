@@ -1,7 +1,7 @@
 ---
 title: Balloon Bread (Gonggal-ppang)
 description: 
-tags: tp dessert
+tags: [tp, dessert]
 source: https://www.maangchi.com/recipe/gonggal-ppang
 yield: 4
 youtube: https://www.youtube.com/watch?v=mpzYc5fRAx0

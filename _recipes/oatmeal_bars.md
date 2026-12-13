@@ -1,7 +1,7 @@
 ---
 title: Oatmeal Bars
 description: "These are <i>\"healthy\"</i>"
-tags: tp dessert
+tags: [tp, dessert]
 source: https://www.thebakingchocolatess.com/healthy-chunky-monkey-oatmeal-bars-easy/
 yield: 8" x 8" pan
 youtube:

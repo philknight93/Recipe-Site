@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Cookies
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Lynda (??)
 yield: 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Chicken and Broccoli
 description: 
-tags: entree tp
+tags: [entree, tp]
 source: https://www.skinnytaste.com/chicken-and-broccoli-stir-fry/?utm_campaign=yummly&utm_medium=yummly&utm_source=yummly
 yield: 4 servings
 ---

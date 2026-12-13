@@ -1,7 +1,7 @@
 ---
 title: Peach Cobbler
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Marie Probus
 yield: 
 ---

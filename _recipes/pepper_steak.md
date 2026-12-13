@@ -1,7 +1,7 @@
 ---
 title: Pepper Steak
 description: 
-tags: family entree
+tags: [family, entree]
 source: Barbara Rearden
 yield: 
 ---

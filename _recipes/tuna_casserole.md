@@ -1,7 +1,7 @@
 ---
 title: Tuna Casserole
 description: 
-tags: family entree draft
+tags: [family, entree, draft]
 source: 
 yield: 
 ---

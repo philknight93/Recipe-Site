@@ -1,7 +1,7 @@
 ---
 title: Slow Cooker Chicken and Dumplings
 description: 
-tags: family entree
+tags: [family, entree]
 source: 
 yield: 
 ---

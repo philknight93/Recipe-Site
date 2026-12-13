@@ -1,7 +1,7 @@
 ---
 title: Chicken and Dressing Casserole
 description: 
-tags: family entree
+tags: [family, entree]
 source: 
 yield: 
 ---

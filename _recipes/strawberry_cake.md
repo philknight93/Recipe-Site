@@ -1,7 +1,7 @@
 ---
 title: Strawberry Cake
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Lenora Knight
 yield: 
 ---

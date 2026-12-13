@@ -1,7 +1,7 @@
 ---
 title: Deer Jerky
 description: 
-tags: family snack
+tags: [family, snack]
 source: 
 yield: 
 ---

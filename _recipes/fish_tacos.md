@@ -1,7 +1,7 @@
 ---
 title: Fish Tacos
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://natashaskitchen.com/fish-tacos-recipe/
 yield: 
 youtube:

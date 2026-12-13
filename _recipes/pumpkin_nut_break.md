@@ -1,7 +1,7 @@
 ---
 title: Pumpkin Nut Bread
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Barbara Rearden
 yield: 2 loaves
 ---

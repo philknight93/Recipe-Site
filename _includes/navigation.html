@@ -1,9 +1,7 @@
-<navigation>
+<nav aria-label="Site">
     {% for item in site.data.navigation %}
     <span>
-    <a href="{{ item.link | relative_url}} " {% if page.url == item.link %}class="current"{% endif %}>
-      {{ item.name }}
-    </a>
+    <a href="{{ item.link | relative_url }}"{% if page.url == item.link %} class="current" aria-current="page"{% endif %}>{{ item.name }}</a>
     </span>
     {% endfor %}
-</navigation>
+</nav>

@@ -1,7 +1,7 @@
 ---
 title: Creamy Pumpkin Pie
 description: 
-tags: family dessert sugarfree draft
+tags: [family, dessert, sugarfree, draft]
 source: 
 yield: 
 ---

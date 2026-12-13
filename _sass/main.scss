@@ -1,35 +1,137 @@
-.current {
-    color: green;
-}
-ul {
-    list-style-image: none;
-}
-navigation span {
-    padding-right: 2vw;
-}
+// Site stylesheet. Replaces the jekyll-theme-midnight theme: the core dark
+// look (colors, heading sizes, link color) is kept, but the theme's
+// duplicate CSS, IE polyfill, and ~700 KB of OpenSans font files are gone.
+// System font stack means no font downloads at all.
+
 body {
-    margin: 10px 10px 10px 10px;
+  padding: 0 0 20px 0;
+  margin: 10px;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #f0e7d5;
+  background: #252525;
+  background: linear-gradient(#2a2a29, #1c1c1c);
+  background-attachment: fixed;
 }
-@media (max-width: 600px){
-.resp-container {
+
+h1, h2, h3, h4, h5, h6 {
+  color: #e8e8e8;
+  margin: 0 0 10px;
+  font-weight: normal;
+}
+
+h1, h2, h3 { line-height: 1.1; }
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 {
+  font-size: 18px;
+  line-height: 24px;
+  color: #b6b6b6;
+}
+
+p, ul, ol, table, pre, dl { margin: 0 0 20px; }
+
+a {
+  color: #ffcc00;
+  font-weight: 400;
+  text-decoration: none;
+  &:hover, &:focus { color: #ffeb9b; }
+}
+
+ul { list-style-image: none; }
+
+strong { font-weight: bold; }
+
+blockquote {
+  border-left: 3px solid #ffcc00;
+  margin: 0;
+  padding: 0 0 0 20px;
+  font-style: italic;
+}
+
+code {
+  font-family: Monaco, "Bitstream Vera Sans Mono", "Lucida Console", Terminal, monospace;
+  color: #efefef;
+  font-size: 13px;
+  margin: 0 4px;
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+
+pre {
+  padding: 8px 15px;
+  background: #191919;
+  border-radius: 2px;
+  border: 1px solid #121212;
+  overflow: auto;
+  code {
+    color: #efefef;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 5px 10px;
+  border-bottom: 1px solid #434343;
+  color: #b6b6b6;
+  font-weight: normal;
+}
+
+td {
+  text-align: left;
+  padding: 5px 10px;
+  border-bottom: 1px solid #434343;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: #434343;
+  margin: 0 0 20px;
+}
+
+img { max-width: 100%; }
+
+// Navigation (was a non-standard <navigation> element)
+nav {
+  margin-bottom: 20px;
+  span { padding-right: 2vw; }
+  .current {
+    color: #8be28b;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+}
+
+.recipe-meta { margin-bottom: 10px; }
+
+// Responsive YouTube embeds
+@media (max-width: 600px) {
+  .resp-container {
     position: relative;
     overflow: hidden;
     padding-top: 56.25%;
-}}
-@media (min-width: 601px){
-    .resp-container {
-        position: relative;
-        overflow: hidden;
-        /*padding-top: 56.25%;*/
-        width: 560px;
-        height: 315px;
-    }}
-
+  }
+}
+@media (min-width: 601px) {
+  .resp-container {
+    position: relative;
+    overflow: hidden;
+    width: 560px;
+    height: 315px;
+  }
+}
 .resp-iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

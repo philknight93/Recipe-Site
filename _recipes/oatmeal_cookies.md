@@ -1,7 +1,7 @@
 ---
 title: Oatmeal Cookies
 description: 
-tags: family dessert sugarfree
+tags: [family, dessert, sugarfree]
 source: Phil Knight
 yield: 
 ---

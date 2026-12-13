@@ -1,7 +1,7 @@
 ---
 title: Taco Casserole (Microwave)
 description: 
-tags: family entree draft
+tags: [family, entree, draft]
 source: Mischelle (spelling?)
 yield: 
 ---

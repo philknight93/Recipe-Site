@@ -1,7 +1,7 @@
 ---
 title: Chocolate Chip Cookie Bars
 description: 
-tags: tp dessert
+tags: [tp, dessert]
 source: https://www.afarmgirlsdabbles.com/chewy-chocolate-chip-cookie-bars/
 yield: 1 - 9" x 13" pan
 ---

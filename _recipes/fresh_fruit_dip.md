@@ -1,7 +1,7 @@
 ---
 title: Fresh Fruit Dip
 description: 
-tags: family snack
+tags: [family, snack]
 source: 
 yield: 
 ---

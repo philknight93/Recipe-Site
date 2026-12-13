@@ -1,7 +1,7 @@
 ---
 title: Tomato Egg Drop Soup with Dumplings
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.marionskitchen.com/10-minute-tomato-egg-drop-soup/
 yield: 4 servings
 ---

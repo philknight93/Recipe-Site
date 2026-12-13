@@ -1,7 +1,7 @@
 ---
 title: Creek Fried Potatoes
 description: 
-tags: family tp side draft
+tags: [family, tp, side, draft]
 source: 
 yield: 
 ---

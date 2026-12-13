@@ -1,7 +1,7 @@
 ---
 title: White Chicken Chili
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://beckysbestbites.com/30-minute-white-chicken-chili/
 yield: 10 servings
 ---

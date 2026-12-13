@@ -1,16 +1,10 @@
 ---
 layout: other
 ---
-[
-  {% for recipe in site.recipes %}
-  {%unless recipe.tags contains 'draft'%}
-    {
-
-      "title"    : "{{ recipe.title | escape }}",
-      "url"      : "{{ recipe.url | relative_url }}",
-      "tags"     : "{{ recipe.tags | join: ', ' }}"
-
-    } {% unless forloop.last %},{% endunless %}
-  {% endunless %}
-  {% endfor %}
+[{% assign first = true %}{% for recipe in site.recipes %}{% unless recipe.tags contains 'draft' %}{% unless first %},{% endunless %}{% assign first = false %}
+  {
+    "title": {{ recipe.title | jsonify }},
+    "url": {{ recipe.url | relative_url | jsonify }},
+    "tags": {{ recipe.tags | join: ", " | jsonify }}
+  }{% endunless %}{% endfor %}
 ]

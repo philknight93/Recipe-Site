@@ -1,7 +1,7 @@
 ---
 title: Chocolate Icing (Microwave Only)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Ruby
 yield: 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Fudge (Bertha)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Bertha Probus
 yield: 
 ---

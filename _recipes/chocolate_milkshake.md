@@ -1,7 +1,7 @@
 ---
 title: Chocolate Milkshake
 description: 
-tags: family dessert drink sugarfree
+tags: [family, dessert, drink, sugarfree]
 source: 
 yield: 
 ---

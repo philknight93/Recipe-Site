@@ -1,7 +1,7 @@
 ---
 title: Peanut Fudge Balls
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: 
 yield: 2 1/2 dozen
 ---

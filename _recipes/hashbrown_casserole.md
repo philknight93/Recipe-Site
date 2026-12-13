@@ -1,7 +1,7 @@
 ---
 title: Hashbrown Casserole
 description: 
-tags: family side
+tags: [family, side]
 source: Cecily Roberts
 yield: 13x9 pan
 ---

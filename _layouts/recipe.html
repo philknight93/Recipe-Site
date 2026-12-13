@@ -3,59 +3,52 @@ layout: default
 ---
 <h1>{{ page.title }}</h1>
 
-{% if page.description != nil  %}
-<h4><!--<span style="font-weight:bold">Description:</span>--> {{ page.description }}</h4>
+{% if page.description and page.description != "" %}
+<p class="recipe-meta">{{ page.description }}</p>
 {% endif %}
 
-{% if page.yield != nil  %}
-<h4><span style="font-weight:bold">Yield:</span> {{ page.yield }}</h4>
+{% if page.yield and page.yield != "" %}
+<p class="recipe-meta"><strong>Yield:</strong> {{ page.yield }}</p>
 {% endif %}
 
-{% if page.source contains 'http' and page.source contains 'maangchi'%}
-<h4><span style="font-weight:bold">Source:</span> <a href="{{ page.source }}">Maangchi!</a></h4>
-{% elsif page.source contains 'http' and page.source contains 'hellofresh'%}
-<h4><span style="font-weight:bold">Source:</span> <a href="{{ page.source }}">Hello Fresh</a></h4>
-{% elsif page.source contains 'http'%}
-<h4><span style="font-weight:bold">Source:</span> <a href="{{ page.source }}">Link</a></h4>
-{% elsif page.source != nil  %}
-<h4><span style="font-weight:bold">Source:</span> {{ page.source }}</h4>
+{% if page.source contains 'http' and page.source contains 'maangchi' %}
+<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Maangchi!</a></p>
+{% elsif page.source contains 'http' and page.source contains 'hellofresh' %}
+<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Hello Fresh</a></p>
+{% elsif page.source contains 'http' %}
+<p class="recipe-meta"><strong>Source:</strong> <a href="{{ page.source }}" rel="noopener noreferrer">Link</a></p>
+{% elsif page.source and page.source != "" %}
+<p class="recipe-meta"><strong>Source:</strong> {{ page.source }}</p>
 {% endif %}
 
-{{content}}
-<!--<div class="ingredients">
-    <h2>Ingredients</h2>
-    <ul>
-            {% for ingredient in page.ingredients %}
-            <li>
-                {{ingredient}}
-            </li>
-            {% endfor %}
-    </ul>
-</div>
-<div class="instructions">
-    <h2>Instructions</h2>
-    <ol>
-            {% for step in page.instructions %}
-            <li>
-                {{step}}
-            </li>
-            {% endfor %}
-    </ol>
-</div>-->
+{{ content }}
 
-<!-- I frame related things here-->
-{% if page.youtube != nil  %}
+{% if page.youtube and page.youtube != "" %}
+{% assign embed_url = page.youtube | replace: "https://www.youtube.com/watch?v=", "https://www.youtube-nocookie.com/embed/" | replace: "http://www.youtube.com/watch?v=", "https://www.youtube-nocookie.com/embed/" %}
 <div class="resp-container">
-    <iframe class="resp-iframe" src="{{ page.youtube | replace: "watch?v=", "embed/" }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <iframe class="resp-iframe" src="{{ embed_url }}" title="Video for {{ page.title | escape }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 {% endif %}
 
-{%if page.tags contains 'family'%}
-<h5>Back to <a href="{{ '/recipebook.html' | relative_url}}"> Knight Family Cook Book </a></h5>
-{%endif%}
-{%if page.tags contains 'tp'%}
-<h5>Back to <a href="{{ '/tp.html' | relative_url}}"> Travis & Phil's Favorites </a></h5>
-{%endif%}
-<h6>Tags: {{ page.tags | array_to_sentence_string }} </h6>
-<br>
-<h6>Something wrong? Send feedback <a href="mailto:phil.knight.93+RecipeSite@gmail.com?subject=Recipe Feedback: {{page.title}}">here</a></h6>
+{% if page.tags contains 'family' %}
+<p>Back to <a href="{{ '/recipebook.html' | relative_url }}">Knight Family Cook Book</a></p>
+{% endif %}
+{% if page.tags contains 'tp' %}
+<p>Back to <a href="{{ '/tp.html' | relative_url }}">Travis &amp; Phil's Favorites</a></p>
+{% endif %}
+<p class="recipe-meta">Tags: {{ page.tags | array_to_sentence_string }}</p>
+<p class="recipe-meta">Something wrong? Send feedback <a href="mailto:phil.knight.93+RecipeSite@gmail.com?subject={{ 'Recipe Feedback: ' | append: page.title | url_encode }}">here</a></p>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": {{ page.title | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }}{% if page.description and page.description != "" %},
+  "description": {{ page.description | jsonify }}{% endif %}{% if page.yield and page.yield != "" %},
+  "recipeYield": {{ page.yield | jsonify }}{% endif %}{% if page.source contains 'http' %},
+  "isBasedOn": {{ page.source | jsonify }}{% elsif page.source and page.source != "" %},
+  "author": { "@type": "Person", "name": {{ page.source | jsonify }} }{% endif %}{% if page.tags and page.tags.size > 0 %},
+  "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %}
+}
+</script>

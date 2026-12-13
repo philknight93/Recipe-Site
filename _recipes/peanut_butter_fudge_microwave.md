@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Fudge (Microwave Method)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Barnara Rearden
 yield: 
 ---

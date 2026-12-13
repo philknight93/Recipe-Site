@@ -1,7 +1,7 @@
 ---
 title: Onion Roasted Potatoes
 description: 
-tags: family side
+tags: [family, side]
 source: Jeannie King
 yield: 8 servings
 ---

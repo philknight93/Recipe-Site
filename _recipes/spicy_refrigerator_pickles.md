@@ -1,7 +1,7 @@
 ---
 title: Spicy Refrigerator Pickles
 description: 
-tags: family snack draft sugarfree
+tags: [family, snack, draft, sugarfree]
 source: 
 yield: 1 qt
 ---

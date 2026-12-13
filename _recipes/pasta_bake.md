@@ -1,7 +1,7 @@
 ---
 title: Pasta Bake Casserole
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.yourhomebasedmom.com/lasagna-casserole/
 yield: 6 servings
 ---

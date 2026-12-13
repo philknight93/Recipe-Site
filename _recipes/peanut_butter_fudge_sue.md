@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Fudge (Sue)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Sue White
 yield: 
 ---

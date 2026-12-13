@@ -1,7 +1,7 @@
 ---
 title: Oven Roasted Asparagus
 description: 
-tags: tp side
+tags: [tp, side]
 source: https://copykat.com/oven-roasted-asparagus/
 yield: 4
 ---

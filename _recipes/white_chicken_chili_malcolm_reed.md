@@ -1,7 +1,7 @@
 ---
 title: White Chicken Chili (Malcolm Reed)
 description: 
-tags: entree
+tags: [entree]
 source: https://howtobbqright.com/2021/02/01/white-chicken-chili-recipe/
 yield: 
 youtube: https://www.youtube.com/watch?v=HN7n-LYaPR0

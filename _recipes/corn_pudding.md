@@ -1,7 +1,7 @@
 ---
 title: Corn Pudding
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Brenda Knight
 yield: 
 ---

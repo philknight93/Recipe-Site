@@ -1,7 +1,7 @@
 ---
 title: Brown Butter Sage Pasta
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: Brian Lagerstrom
 yield: 
 youtube: https://www.youtube.com/watch?v=I8XdCnQALYA

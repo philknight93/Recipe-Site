@@ -1,7 +1,7 @@
 ---
 title: Instant Pot Chicken Tortilla Soup
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.foodnetwork.com/recipes/food-network-kitchen/instant-pot-chicken-tortilla-soup-8664413
 yield: 
 youtube:

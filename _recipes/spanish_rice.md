@@ -1,7 +1,7 @@
 ---
 title: Spanish Rice
 description: Knight family favorite
-tags: family entree
+tags: [family, entree]
 source: Donna Popham
 yield: 13 x 9 pan
 ---

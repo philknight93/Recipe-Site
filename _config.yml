@@ -1,3 +1,12 @@
+title: Recipe Site
+description: >-
+  A hub for recipes Phil Knight wants to keep track of, including the
+  Knight Family Cookbook compiled by Lori Knight.
+url: "https://philknight93.github.io"
+baseurl: "/Recipe-Site"
+lang: en
+author: Phil Knight
+
 collections:
   recipes:
     output: true
@@ -14,8 +23,16 @@ defaults:
       layout: "default"
 
 plugins:
-  - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 
-theme: jekyll-theme-midnight
+sass:
+  style: compressed
+  sourcemap: never
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - vendor

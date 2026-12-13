@@ -1,7 +1,7 @@
 ---
 title: Sweet Relish
 description: 
-tags: family snack draft
+tags: [family, snack, draft]
 source: 
 yield: 
 ---

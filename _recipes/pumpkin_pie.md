@@ -1,7 +1,7 @@
 ---
 title: Pumpkin Pie
 description: 
-tags: family dessert tp
+tags: [family, dessert, tp]
 source: Libby's (canned pumpkin)
 yield: 1 pie
 ---

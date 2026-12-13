@@ -1,7 +1,7 @@
 ---
 title: Stuffed Peppers
 description: 
-tags: family entree draft
+tags: [family, entree, draft]
 source: Barbara Rearden
 yield: 
 ---

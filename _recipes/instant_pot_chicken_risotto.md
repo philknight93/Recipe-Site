@@ -1,7 +1,7 @@
 ---
 title: Instant Pot Chicken Risotto
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.happyfoodstube.com/instant-pot-chicken-risotto/
 yield: 
 youtube:

@@ -1,7 +1,7 @@
 ---
 title: Cherry Jello Cake
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Barbara Rearden
 yield: 
 ---

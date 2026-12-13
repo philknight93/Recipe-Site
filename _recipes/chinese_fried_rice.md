@@ -1,7 +1,7 @@
 ---
 title: Chinese Fried Rice
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.food.com/recipe/chinese-fried-rice-346314
 yield: 
 youtube:

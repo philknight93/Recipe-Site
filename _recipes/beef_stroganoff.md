@@ -1,7 +1,7 @@
 ---
 title: Beef Stroganoff
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://thebutcherswife.blog/fast-and-easy-ground-beef-stroganoff/
 yield: 
 youtube:

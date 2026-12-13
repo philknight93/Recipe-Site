@@ -1,7 +1,7 @@
 ---
 title: Pineapple Upside Down Cake
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Sue White
 yield: 
 ---

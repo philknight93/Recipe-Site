@@ -1,7 +1,7 @@
 ---
 title: Chicken Enchiladas
 description: 
-tags: entree tp
+tags: [entree, tp]
 source: https://www.youtube.com/watch?v=0_XD_Cm8r3Y&list=PLhLfF4qgNhM0LcZ5rTLXdxVaAr3Gx6rrM&index=13
 yield: 2 to 3 servings
 ---

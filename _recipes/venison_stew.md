@@ -1,7 +1,7 @@
 ---
 title: Venison Stew
 description: 
-tags: family entree
+tags: [family, entree]
 source: Barbara Rearden
 yield: 
 ---

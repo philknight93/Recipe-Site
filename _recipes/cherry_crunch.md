@@ -1,7 +1,7 @@
 ---
 title: Cherry Crunch
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Lenora Knight
 yield: 
 ---

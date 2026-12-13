@@ -1,7 +1,7 @@
 ---
 title: French Crepes
 description: 
-tags: dessert tp
+tags: [dessert, tp]
 source: https://www.youtube.com/watch?v=ABfDv9OJuCI&feature=youtu.be
 yield: 4 servings
 ---

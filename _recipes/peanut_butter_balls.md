@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Balls
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Donna Popham
 yield: 
 ---

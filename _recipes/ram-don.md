@@ -1,7 +1,7 @@
 ---
 title: Ram-don (Jjapaguri with steak)
 description: 
-tags: entree tp
+tags: [entree, tp]
 source: https://www.maangchi.com/recipe/jjapaguri
 yield: 
 youtube: https://www.youtube.com/watch?v=ZsTXzO-tk8M

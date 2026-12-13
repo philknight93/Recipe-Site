@@ -1,7 +1,7 @@
 ---
 title: Spinach Dip
 description: tasty tasty spinach dip.....enough said
-tags: family snack
+tags: [family, snack]
 source: Knorr Soup Mix Packet
 yield: 4 cups
 ---

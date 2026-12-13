@@ -1,7 +1,7 @@
 ---
 title: Avocado & Tomato Salad
 description: 
-tags: tp snack
+tags: [tp, snack]
 source: https://www.tasteandtellblog.com/avocado-tomato-salad/
 yield: 
 ---

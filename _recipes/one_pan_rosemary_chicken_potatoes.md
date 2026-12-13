@@ -1,7 +1,7 @@
 ---
 title: One Pan Rosemary Chicken & Potatoes
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.lecremedelacrumb.com/one-pan-rosemary-chicken-potatoes/
 yield: 
 ---

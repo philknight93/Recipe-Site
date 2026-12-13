@@ -1,7 +1,7 @@
 ---
 title: Potato Refrigerator Rolls
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Barbara Rearden
 yield: 
 ---

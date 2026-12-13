@@ -1,7 +1,7 @@
 ---
 title: Black Pepper Beef
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://norecipes.com/black-pepper-beef/
 yield: 4 servings
 ---

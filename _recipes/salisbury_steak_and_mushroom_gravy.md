@@ -1,7 +1,7 @@
 ---
 title: Salisbury Steak and Mushroom Gravy
 description: 
-tags: family entree
+tags: [family, entree]
 source: Barbara Rearden
 yield: 
 ---

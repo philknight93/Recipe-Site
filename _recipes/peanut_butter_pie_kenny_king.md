@@ -1,7 +1,7 @@
 ---
 title: Peanut Butter Pie (Kenny King)
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Kenny King
 yield: 
 ---

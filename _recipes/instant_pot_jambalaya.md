@@ -1,7 +1,7 @@
 ---
 title: Instant Pot Jambalaya
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.feastingathome.com/jambalaya-recipe/
 yield: 
 youtube:

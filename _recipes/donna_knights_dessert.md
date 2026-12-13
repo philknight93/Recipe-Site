@@ -1,7 +1,7 @@
 ---
 title: Donna Knight's Dessert
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Donna Knight
 yield: 
 ---

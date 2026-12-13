@@ -1,7 +1,7 @@
 ---
 title: Instant Pot Teriyaki Chicken
 description: 
-tags: tp entree
+tags: [tp, entree]
 source: https://www.feastingathome.com/instant-pot-teriyaki-chicken/
 yield: 
 youtube:

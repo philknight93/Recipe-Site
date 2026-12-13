@@ -1,7 +1,7 @@
 ---
 title: Balsamic Chicken with Roasted Brussel Sprouts and Potatoes
 description: 
-tags: tp entree hello-fresh
+tags: [tp, entree, hello-fresh]
 source: https://www.hellofresh.com/recipes/bravo-balsamic-chicken-61c1e24b01eb0e4a63194756
 yield: 2 servings
 youtube:

@@ -1,7 +1,7 @@
 ---
 title: Almond Fudge
 description: 
-tags: family dessert draft
+tags: [family, dessert, draft]
 source: Barbara Rearden
 yield: 
 ---

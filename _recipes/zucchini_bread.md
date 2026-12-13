@@ -1,7 +1,7 @@
 ---
 title: Zucchini Bread
 description: 
-tags: family dessert sugarfree
+tags: [family, dessert, sugarfree]
 source: Roxie Probus
 yield: 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Monkey Bread
 description: 
-tags: family dessert
+tags: [family, dessert]
 source: Alice Belew
 yield: 
 ---
