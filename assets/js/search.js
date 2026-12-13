@@ -168,7 +168,7 @@
     var ticking = false;
     function updateToTop() {
       ticking = false;
-      var show = window.scrollY > 600;
+      var show = window.scrollY > 80;
       if (show && toTop.hidden) {
         toTop.hidden = false;
         // Force reflow so the fade/slide-in transition runs.
@@ -194,3 +194,19 @@
     });
   }
 })();
+
+  // Same-page anchor links (category jump chips, skip link): scroll in
+  // place instead of letting the browser perform a hash navigation, which
+  // makes Safari show its loading progress bar as if a page were loading.
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!link || link.id === "back-to-top") return;
+    var hash = link.getAttribute("href");
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (window.history && history.pushState) history.pushState(null, "", hash);
+  });

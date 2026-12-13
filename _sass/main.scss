@@ -353,7 +353,7 @@ th { color: var(--muted); font-weight: 600; }
 
 // ---------- Home ----------
 
-.hero { max-width: 44rem; }
+/* Hero spans the full container width, like every other page. */
 .hero .lead {
   font-size: 1.0625rem;
   color: var(--muted);
@@ -489,7 +489,7 @@ th { color: var(--muted); font-weight: 600; }
 
 // ---------- Standalone search page ----------
 
-.search-box { max-width: 44rem; }
+/* Search box spans the full container width. */
 .search-box label {
   display: block;
   font-weight: 650;
@@ -551,7 +551,7 @@ th { color: var(--muted); font-weight: 600; }
 
 // ---------- Recipe pages ----------
 
-.recipe { max-width: 44rem; margin: 0 auto; }
+/* Recipe pages use the same container width as listing pages. */
 .recipe-meta { color: var(--muted); margin-bottom: 0.5rem; }
 .recipe .description { font-size: 1.0625rem; color: var(--muted); }
 
