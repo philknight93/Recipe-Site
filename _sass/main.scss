@@ -83,6 +83,9 @@ a {
 }
 
 .site-nav {
+  // Containing block for the search dropdown, so it anchors below the
+  // whole header (both rows on phones) instead of below the search form.
+  position: relative;
   max-width: 72rem;
   margin: 0 auto;
   padding: 0.4rem max(0.85rem, env(safe-area-inset-right)) 0.4rem
@@ -141,7 +144,6 @@ a {
 }
 
 .nav-search {
-  position: relative;
   flex: 1 1 11rem;
   max-width: 22rem;
   margin-left: auto;
@@ -220,10 +222,13 @@ a {
 
 .nav-results {
   position: absolute;
+  // Below the entire header, above the nav links and page content.
   top: calc(100% + 0.45rem);
-  right: 0;
+  right: max(0.85rem, env(safe-area-inset-right));
+  z-index: 30;
   width: min(24rem, calc(100vw - 1.7rem));
   max-height: min(65vh, 28rem);
+  max-height: min(65dvh, 28rem);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   background: var(--surface);
@@ -612,6 +617,46 @@ th { color: var(--muted); font-weight: 600; }
   border: 0;
 }
 
+// ---------- Back to top ----------
+
+.back-to-top {
+  position: fixed;
+  right: calc(1rem + env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  // Below the sticky header (10) and search dropdown (30), above the
+  // sticky category headers (5) and page content.
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.15s ease,
+    border-color 0.15s ease;
+  svg { width: 1.35rem; height: 1.35rem; }
+  &.visible {
+    opacity: 0.92;
+    transform: none;
+    pointer-events: auto;
+  }
+  &:hover, &:focus-visible {
+    opacity: 1;
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  &:active { background: var(--accent-soft); }
+  &[hidden] { display: none; }
+}
+
 // ---------- Motion & print ----------
 
 @media (prefers-reduced-motion: no-preference) {
@@ -621,10 +666,11 @@ th { color: var(--muted); font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .back-to-top { transition: none; }
 }
 
 @media print {
-  .site-header, .site-footer, .skip-link, .jump-bar { display: none; }
+  .site-header, .site-footer, .skip-link, .jump-bar, .back-to-top { display: none; }
   body { background: #fff; color: #000; font-size: 12pt; }
   main { padding: 0; }
   a { color: #000; }

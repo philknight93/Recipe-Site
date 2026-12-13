@@ -1,5 +1,5 @@
 // Recipe search, used by the nav-bar search on every page and by the
-// standalone search page. search.json is fetched lazily on first use so
+// standalone search page, plus the site-wide back-to-top button. search.json is fetched lazily on first use so
 // ordinary page loads stay fast. Results are built with
 // textContent/createElement, never innerHTML, so recipe titles cannot
 // inject markup.
@@ -158,5 +158,39 @@
         event.preventDefault();
       });
     }
+  }
+
+  // ---- Back to top (every page; markup in the default layout) ----
+  // The link points at #top so it works as a plain anchor; JS reveals
+  // it only after scrolling down and smooth-scrolls on click.
+  var toTop = document.getElementById("back-to-top");
+  if (toTop) {
+    var ticking = false;
+    function updateToTop() {
+      ticking = false;
+      var show = window.scrollY > 600;
+      if (show && toTop.hidden) {
+        toTop.hidden = false;
+        // Force reflow so the fade/slide-in transition runs.
+        void toTop.offsetWidth;
+        toTop.classList.add("visible");
+      } else if (!show && !toTop.hidden) {
+        toTop.classList.remove("visible");
+        toTop.hidden = true;
+      }
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateToTop);
+      }
+    }, { passive: true });
+    updateToTop();
+    toTop.addEventListener("click", function (event) {
+      event.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      toTop.blur();
+    });
   }
 })();
