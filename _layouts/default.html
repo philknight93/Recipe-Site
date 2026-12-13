@@ -7,7 +7,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="theme-color" content="#1c1a17">
     <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% seo %}
   </head>
   <body>
@@ -17,6 +17,6 @@
     {{ content }}
     </main>
     <footer class="site-footer">Recipe Site &middot; Knight family favorites</footer>
-    <script src="{{ '/assets/js/search.js' | relative_url }}" data-search-json="{{ '/search.json' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-search-json="{{ '/search.json' | relative_url }}" defer></script>
   </body>
 </html>

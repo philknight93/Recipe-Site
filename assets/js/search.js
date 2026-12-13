@@ -69,13 +69,30 @@
       navInput.setAttribute("aria-expanded", "false");
     }
 
+    var clearBtn = document.getElementById("nav-search-clear");
+    var allLink = document.getElementById("nav-search-all");
+    var allBase = allLink ? allLink.getAttribute("href") : null;
+
     function renderNav() {
+      if (clearBtn) clearBtn.hidden = navInput.value.length === 0;
       var found = find(navInput.value, 12);
       if (found === null) { closePanel(); return; }
       fillList(navList, found);
       navStatus.textContent = countText(found);
+      if (allLink && allBase) {
+        allLink.href = allBase + "?q=" + encodeURIComponent(navInput.value.trim());
+      }
       panel.hidden = false;
       navInput.setAttribute("aria-expanded", "true");
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        navInput.value = "";
+        clearBtn.hidden = true;
+        closePanel();
+        navInput.focus();
+      });
     }
 
     navInput.addEventListener("focus", function () {
@@ -109,18 +126,9 @@
     document.addEventListener("pointerdown", function (event) {
       if (!panel.hidden && !event.target.closest(".nav-search")) closePanel();
     });
-    var navForm = navInput.closest("form");
-    if (navForm) {
-      navForm.addEventListener("submit", function (event) {
-        // With results showing, Enter opens the first match; otherwise
-        // fall through to the standalone search page.
-        var first = !panel.hidden && navList.querySelector("a");
-        if (first) {
-          event.preventDefault();
-          window.location.href = first.href;
-        }
-      });
-    }
+    // Enter in the input submits the form to the full search results
+    // page (/search.html?q=...). Enter on an arrow-key-highlighted
+    // result link opens that recipe (native link behavior).
   }
 
   // ---- Standalone search page ----

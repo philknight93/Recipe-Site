@@ -3,10 +3,15 @@
     <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">🍳</span> Recipe Site</a>
     <form class="nav-search" role="search" action="{{ '/search.html' | relative_url }}" method="get">
       <label class="visually-hidden" for="nav-search-input">Search recipes</label>
-      <input type="search" id="nav-search-input" name="q" placeholder="Search recipes" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-expanded="false" aria-controls="nav-search-results">
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="nav-search-input" name="q" placeholder="Search recipes" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-expanded="false" aria-controls="nav-search-results">
+        <button type="button" class="search-clear" id="nav-search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
       <div class="nav-results" id="nav-search-results" hidden>
         <ul class="nav-results-list"></ul>
         <p class="nav-results-status" aria-live="polite"></p>
+        <a class="nav-results-all" id="nav-search-all" href="{{ '/search.html' | relative_url }}">See all results</a>
       </div>
     </form>
     <ul class="nav-links">
