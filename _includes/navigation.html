@@ -1,6 +1,14 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Site">
     <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark" aria-hidden="true">🍳</span> Recipe Site</a>
+    <form class="nav-search" role="search" action="{{ '/search.html' | relative_url }}" method="get">
+      <label class="visually-hidden" for="nav-search-input">Search recipes</label>
+      <input type="search" id="nav-search-input" name="q" placeholder="Search recipes" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-expanded="false" aria-controls="nav-search-results">
+      <div class="nav-results" id="nav-search-results" hidden>
+        <ul class="nav-results-list"></ul>
+        <p class="nav-results-status" aria-live="polite"></p>
+      </div>
+    </form>
     <ul class="nav-links">
       {% for item in site.data.navigation %}
       <li><a href="{{ item.link | relative_url }}"{% if page.url == item.link %} class="current" aria-current="page"{% endif %}>{{ item.name }}</a></li>

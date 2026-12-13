@@ -2,8 +2,29 @@
   Shared category listing. Parameters:
     recipes: the recipe collection (or filtered subset) to list.
   Drafts are always excluded. Categories with no matching recipes are skipped.
+  A jump-to chip bar links to each category section.
 {% endcomment %}
 {% assign categories = "entree,side,dessert,sugarfree,snack,drink" | split: "," %}
+{% assign present = "" %}
+{% for category in categories %}
+  {% assign count = 0 %}
+  {% for recipe in include.recipes %}
+    {% if recipe.tags contains category %}
+      {% unless recipe.tags contains 'draft' %}{% assign count = count | plus: 1 %}{% endunless %}
+    {% endif %}
+  {% endfor %}
+  {% if count > 0 %}{% assign present = present | append: category | append: ":" | append: count | append: "," %}{% endif %}
+{% endfor %}
+{% assign present = present | split: "," %}
+{% if present.size > 1 %}
+<nav class="jump-bar" aria-label="Jump to category">
+  {% for entry in present %}
+    {% assign parts = entry | split: ":" %}
+    {% assign category = parts[0] %}
+    <a href="#cat-{{ category }}">{% if category == 'entree' %}Entrées{% elsif category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %} <span>{{ parts[1] }}</span></a>
+  {% endfor %}
+</nav>
+{% endif %}
 {% for category in categories %}
   {% assign matches = "" | split: "" %}
   {% for recipe in include.recipes %}
@@ -14,8 +35,8 @@
     {% endif %}
   {% endfor %}
   {% if matches.size > 0 %}
-  <section class="category">
-    <h2>{% if category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %}</h2>
+  <section class="category" id="cat-{{ category }}">
+    <h2>{% if category == 'entree' %}Entrées{% elsif category == 'sugarfree' %}Sugar Free{% else %}{{ category | capitalize }}{% endif %}</h2>
     <ul class="recipe-grid">
       {% for recipe in matches %}
       <li><a href="{{ recipe.url | relative_url }}">{{ recipe.title }}</a></li>

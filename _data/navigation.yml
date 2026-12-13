@@ -12,5 +12,4 @@
   link: /recipebook.html
 - name: Travis & Phil's
   link: /tp.html
-- name: Search
-  link: /search.html
+# Search lives in the nav bar now; /search.html still works standalone.

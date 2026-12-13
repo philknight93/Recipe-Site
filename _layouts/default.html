@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf7f2">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1a17">
+    <meta name="theme-color" content="#1c1a17">
     <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
     {% seo %}
@@ -18,5 +17,6 @@
     {{ content }}
     </main>
     <footer class="site-footer">Recipe Site &middot; Knight family favorites</footer>
+    <script src="{{ '/assets/js/search.js' | relative_url }}" data-search-json="{{ '/search.json' | relative_url }}" defer></script>
   </body>
 </html>

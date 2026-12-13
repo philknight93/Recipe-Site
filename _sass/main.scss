@@ -1,39 +1,24 @@
 // Recipe Site stylesheet.
 // Lightweight by design: system fonts, no frameworks, no external assets.
-// Follows the reader's system appearance (light/dark), tuned first for
-// iPhone/iPad Safari: safe-area insets, 44px touch targets, and a search
-// field at 16px+ so iOS does not zoom on focus.
+// Dark by default. Tuned first for iPhone/iPad Safari: safe-area insets,
+// compact but tappable targets, search fields at 16px+ so iOS does not
+// zoom on focus.
 
 :root {
-  color-scheme: light dark;
-  --bg: #faf7f2;
-  --surface: #ffffff;
-  --surface-2: #f3ede3;
-  --text: #292524;
-  --muted: #6f6459;
-  --border: #e7ded0;
-  --accent: #b45309;
-  --accent-strong: #92400e;
-  --accent-soft: #fbeed7;
-  --header-bg: rgba(250, 247, 242, 0.86);
-  --shadow: 0 1px 2px rgba(60, 45, 25, 0.06), 0 8px 24px rgba(60, 45, 25, 0.07);
-  --radius: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1a17;
-    --surface: #292524;
-    --surface-2: #332e2a;
-    --text: #f5efe6;
-    --muted: #bcae9d;
-    --border: #453e37;
-    --accent: #fbbf24;
-    --accent-strong: #fcd34d;
-    --accent-soft: #3d3220;
-    --header-bg: rgba(28, 26, 23, 0.86);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
-  }
+  color-scheme: dark;
+  --bg: #1c1a17;
+  --surface: #292524;
+  --surface-2: #332e2a;
+  --text: #f5efe6;
+  --muted: #bcae9d;
+  --border: #453e37;
+  --accent: #fbbf24;
+  --accent-strong: #fcd34d;
+  --accent-soft: #3d3220;
+  --header-bg: rgba(28, 26, 23, 0.88);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --radius: 10px;
+  --header-h: 3.5rem;
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +30,7 @@ html {
 
 body {
   margin: 0;
-  font: 1.0625rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -75,7 +60,16 @@ a {
   &:focus { left: 0.5rem; top: 0.5rem; }
 }
 
-// ---------- Header / navigation ----------
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// ---------- Header / navigation / nav search ----------
 
 .site-header {
   position: sticky;
@@ -91,32 +85,32 @@ a {
 .site-nav {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0.5rem max(1rem, env(safe-area-inset-right)) 0.5rem
-    max(1rem, env(safe-area-inset-left));
+  padding: 0.4rem max(0.85rem, env(safe-area-inset-right)) 0.4rem
+    max(0.85rem, env(safe-area-inset-left));
   display: flex;
   align-items: center;
-  gap: 0.75rem 1.25rem;
+  gap: 0.35rem 0.85rem;
   flex-wrap: wrap;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  font-size: 1.1875rem;
+  gap: 0.4rem;
+  min-height: 42px;
+  font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap;
   &:hover { text-decoration: none; }
-  .brand-mark { font-size: 1.35rem; line-height: 1; }
+  .brand-mark { font-size: 1.25rem; line-height: 1; }
 }
 
 .nav-links {
   display: flex;
-  gap: 0.25rem;
-  margin: 0 0 0 auto;
+  gap: 0.15rem;
+  margin: 0;
   padding: 0;
   list-style: none;
   overflow-x: auto;
@@ -127,11 +121,11 @@ a {
   a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0.45rem 0.9rem;
+    min-height: 40px;
+    padding: 0.3rem 0.65rem;
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.9688rem;
+    font-size: 0.9375rem;
     font-weight: 550;
     white-space: nowrap;
     &:hover {
@@ -146,12 +140,91 @@ a {
   }
 }
 
-@media (max-width: 40rem) {
-  .nav-links {
-    margin-left: 0;
-    flex-basis: 100%;
-    padding-bottom: 0.25rem;
+.nav-search {
+  position: relative;
+  flex: 1 1 11rem;
+  max-width: 22rem;
+  margin-left: auto;
+  order: 3;
+}
+
+#nav-search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  // 16px minimum: prevents iOS Safari zooming in when the field is focused.
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  &::placeholder { color: var(--muted); }
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
+}
+
+.nav-results {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  width: min(24rem, calc(100vw - 1.7rem));
+  max-height: min(65vh, 28rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 0.35rem;
+  &[hidden] { display: none; }
+}
+
+.nav-results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border-radius: 9px;
+    color: var(--text);
+    font-weight: 550;
+    line-height: 1.3;
+    &:hover, &:focus-visible {
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--accent-strong);
+    }
+  }
+  .no-results { color: var(--muted); padding: 0.6rem 0.7rem; }
+}
+
+.nav-results-status {
+  margin: 0;
+  padding: 0.35rem 0.7rem 0.25rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 44rem) {
+  :root { --header-h: 6.1rem; }
+  .site-nav { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+  .nav-search { order: 2; max-width: none; }
+  .nav-links {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0 -0.25rem;
+    a { min-height: 38px; padding: 0.25rem 0.6rem; font-size: 0.9063rem; }
+  }
+  .brand { font-size: 1.05rem; }
 }
 
 // ---------- Page frame ----------
@@ -159,39 +232,39 @@ a {
 main {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.75rem max(1rem, env(safe-area-inset-right))
-    calc(3rem + env(safe-area-inset-bottom))
-    max(1rem, env(safe-area-inset-left));
+  padding: 1rem max(0.85rem, env(safe-area-inset-right))
+    calc(1.75rem + env(safe-area-inset-bottom))
+    max(0.85rem, env(safe-area-inset-left));
 }
 
 .site-footer {
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   text-align: center;
-  padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
 }
 
 h1 {
-  font-size: clamp(1.9rem, 5.5vw, 2.75rem);
-  line-height: 1.12;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
-  margin: 0 0 1rem;
+  margin: 0 0 0.6rem;
 }
 h2 {
-  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+  font-size: clamp(1.2rem, 3vw, 1.4rem);
   line-height: 1.2;
   letter-spacing: -0.01em;
-  margin: 2rem 0 0.75rem;
+  margin: 1.35rem 0 0.5rem;
 }
-h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
-p, ul, ol, table, pre, dl { margin: 0 0 1.1rem; }
+h3 { font-size: 1.05rem; margin: 1.1rem 0 0.4rem; }
+p, ul, ol, table, pre, dl { margin: 0 0 0.85rem; }
 img, iframe { max-width: 100%; }
-hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 1.35rem 0; }
 blockquote {
   border-left: 3px solid var(--accent);
-  margin: 0 0 1.1rem;
-  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 0 0 0.85rem;
+  padding: 0.1rem 0 0.1rem 0.85rem;
   color: var(--muted);
   font-style: italic;
 }
@@ -203,7 +276,7 @@ code {
   border-radius: 5px;
 }
 pre {
-  padding: 1rem;
+  padding: 0.85rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -219,7 +292,7 @@ table {
 }
 th, td {
   text-align: left;
-  padding: 0.55rem 0.75rem;
+  padding: 0.45rem 0.65rem;
   border-bottom: 1px solid var(--border);
 }
 th { color: var(--muted); font-weight: 600; }
@@ -228,47 +301,77 @@ th { color: var(--muted); font-weight: 600; }
 
 .hero { max-width: 44rem; }
 .hero .lead {
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   color: var(--muted);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .quick-links {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  gap: 0.55rem;
   margin: 0;
   padding: 0;
   list-style: none;
   a {
     display: block;
     height: 100%;
-    padding: 1.1rem 1.15rem;
+    padding: 0.75rem 0.9rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     color: var(--text);
     font-weight: 650;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     &:hover { text-decoration: none; border-color: var(--accent); }
     span {
       display: block;
-      margin-top: 0.25rem;
+      margin-top: 0.15rem;
       color: var(--muted);
       font-weight: 400;
-      font-size: 0.9375rem;
-      line-height: 1.45;
+      font-size: 0.875rem;
+      line-height: 1.4;
     }
   }
 }
 
 // ---------- Recipe listings ----------
 
+.jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.25rem;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 38px;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.9063rem;
+    font-weight: 600;
+    &:hover {
+      text-decoration: none;
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+    span { color: var(--muted); font-weight: 500; font-size: 0.8125rem; }
+  }
+}
+
+.category {
+  scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + 0.5rem);
+}
+
 .category > h2 {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   &::after {
     content: "";
     flex: 1;
@@ -278,23 +381,25 @@ th { color: var(--muted); font-weight: 600; }
 
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-  gap: 0.7rem;
-  margin: 0 0 0.5rem;
+  // Two columns even on iPhone widths: halves the scrolling vs one column.
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.45rem;
+  margin: 0 0 0.25rem;
   padding: 0;
   list-style: none;
   a {
     display: flex;
     align-items: center;
-    min-height: 52px;
+    min-height: 44px;
     height: 100%;
-    padding: 0.8rem 1rem;
+    padding: 0.5rem 0.75rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--text);
     font-weight: 550;
-    line-height: 1.35;
+    font-size: 0.9688rem;
+    line-height: 1.3;
     &:hover {
       text-decoration: none;
       border-color: var(--accent);
@@ -304,18 +409,18 @@ th { color: var(--muted); font-weight: 600; }
   }
 }
 
-// ---------- Search ----------
+// ---------- Standalone search page ----------
 
 .search-box { max-width: 44rem; }
 .search-box label {
   display: block;
   font-weight: 650;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 #search-input {
   width: 100%;
-  min-height: 52px;
-  padding: 0.8rem 1.15rem;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
   // 16px minimum: prevents iOS Safari zooming in when the field is focused.
   font-size: 1.0625rem;
   font-family: inherit;
@@ -335,21 +440,23 @@ th { color: var(--muted); font-weight: 600; }
 }
 .search-status {
   color: var(--muted);
-  font-size: 0.9375rem;
-  min-height: 1.5em;
-  margin: 0.85rem 0 0.5rem;
+  font-size: 0.9063rem;
+  min-height: 1.4em;
+  margin: 0.6rem 0 0.4rem;
 }
 #results-container {
   display: grid;
-  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
   a {
     display: flex;
     align-items: center;
-    min-height: 52px;
-    padding: 0.8rem 1rem;
+    min-height: 44px;
+    height: 100%;
+    padding: 0.5rem 0.75rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -361,57 +468,57 @@ th { color: var(--muted); font-weight: 600; }
       color: var(--accent-strong);
     }
   }
-  .no-results { color: var(--muted); padding: 0.5rem 0; }
+  .no-results { color: var(--muted); padding: 0.4rem 0; }
 }
 
 // ---------- Recipe pages ----------
 
 .recipe { max-width: 44rem; margin: 0 auto; }
-.recipe-meta { color: var(--muted); margin-bottom: 0.6rem; }
-.recipe .description { font-size: 1.125rem; color: var(--muted); }
+.recipe-meta { color: var(--muted); margin-bottom: 0.5rem; }
+.recipe .description { font-size: 1.0625rem; color: var(--muted); }
 
 .meta-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1.5rem;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
   padding: 0;
   list-style: none;
   li {
-    padding: 0.4rem 0.85rem;
+    padding: 0.3rem 0.7rem;
     background: var(--accent-soft);
     border-radius: 999px;
-    font-size: 0.9375rem;
+    font-size: 0.9063rem;
     line-height: 1.4;
   }
   strong { font-weight: 650; }
 }
 
 .recipe h2 {
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.3rem;
   border-bottom: 2px solid var(--accent-soft);
 }
-.recipe ul, .recipe ol { padding-left: 1.4rem; }
-.recipe li { margin-bottom: 0.45rem; }
+.recipe ul, .recipe ol { padding-left: 1.3rem; }
+.recipe li { margin-bottom: 0.3rem; }
 .recipe li::marker { color: var(--accent); font-weight: 650; }
 
 .tag-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 2rem 0 0;
+  gap: 0.4rem;
+  margin: 1.35rem 0 0;
   padding: 0;
   list-style: none;
   li {
-    padding: 0.3rem 0.75rem;
+    padding: 0.25rem 0.65rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 0.8438rem;
   }
 }
 
-.back-links { margin-top: 1.75rem; }
+.back-links { margin-top: 1.25rem; }
 .back-links a { font-weight: 600; }
 
 // Responsive YouTube embeds (16:9 at every width)
@@ -420,7 +527,7 @@ th { color: var(--muted); font-weight: 600; }
   overflow: hidden;
   aspect-ratio: 16 / 9;
   max-width: 100%;
-  margin: 1.5rem 0;
+  margin: 1.1rem 0;
   border-radius: var(--radius);
   background: #000;
 }
@@ -435,12 +542,8 @@ th { color: var(--muted); font-weight: 600; }
 // ---------- Motion & print ----------
 
 @media (prefers-reduced-motion: no-preference) {
-  .recipe-grid a, .quick-links a, #results-container a {
-    transition: border-color 0.15s ease, color 0.15s ease,
-      transform 0.15s ease;
-  }
-  .recipe-grid a:hover, .quick-links a:hover {
-    transform: translateY(-2px);
+  .recipe-grid a, .quick-links a, #results-container a, .jump-bar a {
+    transition: border-color 0.15s ease, color 0.15s ease;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -448,7 +551,7 @@ th { color: var(--muted); font-weight: 600; }
 }
 
 @media print {
-  .site-header, .site-footer, .skip-link { display: none; }
+  .site-header, .site-footer, .skip-link, .jump-bar { display: none; }
   body { background: #fff; color: #000; font-size: 12pt; }
   main { padding: 0; }
   a { color: #000; }

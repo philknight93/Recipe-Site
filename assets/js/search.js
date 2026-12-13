@@ -1,43 +1,44 @@
-// Recipe search: fetches search.json and filters client-side.
-// Results are built with textContent/createElement, never innerHTML,
-// so recipe titles cannot inject markup.
+// Recipe search, used by the nav-bar search on every page and by the
+// standalone search page. search.json is fetched lazily on first use so
+// ordinary page loads stay fast. Results are built with
+// textContent/createElement, never innerHTML, so recipe titles cannot
+// inject markup.
 (function () {
   "use strict";
   var script = document.currentScript;
-  var input = document.getElementById("search-input");
-  var results = document.getElementById("results-container");
-  var status = document.getElementById("search-status");
-  if (!input || !results) return;
+  var jsonUrl = script.getAttribute("data-search-json");
+  var recipes = null;
+  var loading = null;
 
-  var recipes = [];
-  fetch(script.getAttribute("data-search-json"))
-    .then(function (response) { return response.json(); })
-    .then(function (data) { recipes = data; render(input.value); })
-    .catch(function () { recipes = []; });
-
-  function matches(recipe, terms) {
-    var haystack = (recipe.title + " " + recipe.tags).toLowerCase();
-    return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
+  function load() {
+    if (recipes) return Promise.resolve(recipes);
+    if (!loading) {
+      loading = fetch(jsonUrl)
+        .then(function (response) { return response.json(); })
+        .then(function (data) { recipes = data; return data; })
+        .catch(function () { recipes = []; return recipes; });
+    }
+    return loading;
   }
 
-  function render(query) {
-    results.textContent = "";
+  function find(query, limit) {
     var terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (terms.length === 0) {
-      if (status) status.textContent = "";
-      return;
-    }
-    var found = recipes.filter(function (r) { return matches(r, terms); }).slice(0, 50);
-    if (status) {
-      status.textContent = found.length === 1
-        ? "1 recipe found."
-        : found.length + " recipes found.";
-    }
+    if (!terms.length || !recipes) return null;
+    return recipes.filter(function (recipe) {
+      var haystack = (recipe.title + " " + recipe.tags).toLowerCase();
+      return terms.every(function (term) {
+        return haystack.indexOf(term) !== -1;
+      });
+    }).slice(0, limit);
+  }
+
+  function fillList(list, found) {
+    list.textContent = "";
     if (found.length === 0) {
       var none = document.createElement("li");
       none.className = "no-results";
       none.textContent = "No recipes found.";
-      results.appendChild(none);
+      list.appendChild(none);
       return;
     }
     found.forEach(function (recipe) {
@@ -46,13 +47,108 @@
       a.href = recipe.url;
       a.textContent = recipe.title;
       li.appendChild(a);
-      results.appendChild(li);
+      list.appendChild(li);
     });
   }
 
-  input.addEventListener("input", function () { render(input.value); });
-  var form = input.closest("form");
-  if (form) {
-    form.addEventListener("submit", function (event) { event.preventDefault(); });
+  function countText(found) {
+    return found.length === 1
+      ? "1 recipe found."
+      : found.length + " recipes found.";
+  }
+
+  // ---- Nav-bar search: inline dropdown results ----
+  var navInput = document.getElementById("nav-search-input");
+  var panel = document.getElementById("nav-search-results");
+  if (navInput && panel) {
+    var navList = panel.querySelector(".nav-results-list");
+    var navStatus = panel.querySelector(".nav-results-status");
+
+    function closePanel() {
+      panel.hidden = true;
+      navInput.setAttribute("aria-expanded", "false");
+    }
+
+    function renderNav() {
+      var found = find(navInput.value, 12);
+      if (found === null) { closePanel(); return; }
+      fillList(navList, found);
+      navStatus.textContent = countText(found);
+      panel.hidden = false;
+      navInput.setAttribute("aria-expanded", "true");
+    }
+
+    navInput.addEventListener("focus", function () {
+      load().then(renderNav);
+    });
+    navInput.addEventListener("input", function () {
+      load().then(renderNav);
+    });
+    navInput.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closePanel();
+      } else if (event.key === "ArrowDown" && !panel.hidden) {
+        var first = navList.querySelector("a");
+        if (first) { event.preventDefault(); first.focus(); }
+      }
+    });
+    panel.addEventListener("keydown", function (event) {
+      var links = Array.prototype.slice.call(navList.querySelectorAll("a"));
+      var index = links.indexOf(document.activeElement);
+      if (event.key === "Escape") {
+        closePanel();
+        navInput.focus();
+      } else if (event.key === "ArrowDown" && index > -1 && index < links.length - 1) {
+        event.preventDefault();
+        links[index + 1].focus();
+      } else if (event.key === "ArrowUp" && index > -1) {
+        event.preventDefault();
+        if (index === 0) navInput.focus(); else links[index - 1].focus();
+      }
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!panel.hidden && !event.target.closest(".nav-search")) closePanel();
+    });
+    var navForm = navInput.closest("form");
+    if (navForm) {
+      navForm.addEventListener("submit", function (event) {
+        // With results showing, Enter opens the first match; otherwise
+        // fall through to the standalone search page.
+        var first = !panel.hidden && navList.querySelector("a");
+        if (first) {
+          event.preventDefault();
+          window.location.href = first.href;
+        }
+      });
+    }
+  }
+
+  // ---- Standalone search page ----
+  var input = document.getElementById("search-input");
+  var results = document.getElementById("results-container");
+  var status = document.getElementById("search-status");
+  if (input && results) {
+    function renderPage() {
+      var found = find(input.value, 50);
+      if (found === null) {
+        results.textContent = "";
+        if (status) status.textContent = "";
+        return;
+      }
+      fillList(results, found);
+      if (status) status.textContent = countText(found);
+    }
+    var initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) input.value = initial;
+    load().then(renderPage);
+    input.addEventListener("input", function () {
+      load().then(renderPage);
+    });
+    var form = input.closest("form");
+    if (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+    }
   }
 })();
