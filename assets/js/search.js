@@ -210,3 +210,94 @@
     target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     if (window.history && history.pushState) history.pushState(null, "", hash);
   });
+
+  // Prefetch same-site pages before the click/tap so navigation feels
+  // instant. GitHub Pages' time-to-first-byte varies a lot (measured
+  // 0.13-0.5s, occasionally over 1s) even though the pages themselves
+  // are tiny, and Safari shows its loading bar for the whole wait.
+  // Warming the HTTP cache ahead of time hides that wait: the HTML is
+  // served with Cache-Control: max-age=600, and the CSS/JS (same
+  // cache-bust token on every page) are already cached from this page.
+  // A plain fetch() is used instead of <link rel="prefetch"> because
+  // Safari's prefetch support is unreliable; fetch is same-origin, so
+  // the CSP connect-src 'self' allows it.
+  (function () {
+    var conn = navigator.connection;
+    if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+    if (!window.fetch || !window.URL) return;
+
+    var done = {};       // url -> true once queued/fetched
+    var queue = [];
+    var active = 0;
+    var MAX_ACTIVE = 3;
+    var MAX_TOTAL = 40;  // bound viewport prefetching on long listings
+    var total = 0;
+
+    function pump() {
+      while (active < MAX_ACTIVE && queue.length) {
+        var url = queue.shift();
+        active++;
+        fetch(url, { credentials: "same-origin" })
+          .then(function (r) { return r.text(); })
+          .catch(function () {})
+          .then(function () { active--; pump(); });
+      }
+    }
+
+    function prefetch(url, priority) {
+      if (!url || done[url] || total >= MAX_TOTAL) return;
+      done[url] = true;
+      total++;
+      if (priority) queue.unshift(url); else queue.push(url);
+      pump();
+    }
+
+    function pageUrl(link) {
+      if (!link || !link.href) return null;
+      var url;
+      try { url = new URL(link.href, window.location.href); } catch (e) { return null; }
+      if (url.origin !== window.location.origin) return null;
+      if (url.pathname === window.location.pathname) return null;
+      if (!/(\.html|\/)$/.test(url.pathname)) return null;
+      url.hash = "";
+      url.search = "";
+      return url.href;
+    }
+
+    function onIntent(event) {
+      var link = event.target.closest ? event.target.closest("a[href]") : null;
+      var url = pageUrl(link);
+      if (url) prefetch(url, true);
+    }
+    // Hover (desktop), keyboard focus, and touch-down (mobile) all
+    // signal "about to navigate"; touchstart still beats the tap.
+    document.addEventListener("pointerover", onIntent, { passive: true });
+    document.addEventListener("focusin", onIntent);
+    document.addEventListener("touchstart", onIntent, { passive: true });
+
+    // On listing pages, also prefetch recipe cards as they scroll into
+    // view (after the page has loaded and gone idle), so a tap on a
+    // visible card is served from cache. Each recipe page is only a
+    // few KB compressed; the cap and concurrency limit keep it polite.
+    function watchCards() {
+      if (!("IntersectionObserver" in window)) return;
+      var links = document.querySelectorAll('main a[href*="/recipes/"]');
+      if (!links.length) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            io.unobserve(entry.target);
+            var url = pageUrl(entry.target);
+            if (url) prefetch(url, false);
+          }
+        });
+      }, { rootMargin: "200px" });
+      Array.prototype.forEach.call(links, function (link) { io.observe(link); });
+    }
+    function whenIdle() {
+      if (window.requestIdleCallback) window.requestIdleCallback(watchCards, { timeout: 2000 });
+      else setTimeout(watchCards, 200);
+    }
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle);
+  })();
