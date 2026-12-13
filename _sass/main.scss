@@ -21,10 +21,26 @@
   --header-h: 3.5rem;
 }
 
+// Hover/active styles only where a real mouse/trackpad exists. On touch
+// screens iOS Safari otherwise applies :hover under the thumb while
+// scrolling, making cards light up as they pass beneath it.
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { @content; }
+  }
+}
+@mixin active {
+  @media (hover: hover) and (pointer: fine) {
+    &:active { @content; }
+  }
+}
+
 * { box-sizing: border-box; }
 
 html {
   -webkit-text-size-adjust: 100%;
+  // No grey flash/highlight box when tapping or scrolling on touch screens.
+  -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
 }
 
@@ -38,10 +54,21 @@ body {
 
 ::selection { background: var(--accent-soft); }
 
+// Tappable UI shouldn't select text or pop the iOS callout while scrolling.
+// Recipe body text remains selectable.
+.brand, .nav-links a, .jump-bar a, .recipe-grid a, .quick-links a,
+.nav-results a, .nav-results-all, #results-container a, .back-to-top,
+.nav-search-clear {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
 a {
   color: var(--accent-strong);
   text-decoration: none;
-  &:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @include hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 :focus-visible {
@@ -106,7 +133,7 @@ a {
   letter-spacing: -0.01em;
   color: var(--text);
   white-space: nowrap;
-  &:hover { text-decoration: none; }
+  @include hover { text-decoration: none; }
   .brand-mark { font-size: 1.25rem; line-height: 1; }
 }
 
@@ -131,7 +158,7 @@ a {
     font-size: 0.9375rem;
     font-weight: 550;
     white-space: nowrap;
-    &:hover {
+    @include hover {
       color: var(--text);
       background: var(--surface-2);
       text-decoration: none;
@@ -205,7 +232,7 @@ a {
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
-  &:hover { color: var(--text); background: var(--accent-soft); }
+  @include hover { color: var(--text); background: var(--accent-soft); }
   &[hidden] { display: none; }
 }
 
@@ -217,7 +244,7 @@ a {
   color: var(--accent-strong);
   font-weight: 600;
   font-size: 0.9063rem;
-  &:hover { text-decoration: none; background: var(--surface-2); }
+  @include hover { text-decoration: none; background: var(--surface-2); }
 }
 
 .nav-results {
@@ -252,7 +279,12 @@ a {
     color: var(--text);
     font-weight: 550;
     line-height: 1.3;
-    &:hover, &:focus-visible {
+    &:focus-visible {
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--accent-strong);
+    }
+    @include hover {
       text-decoration: none;
       background: var(--surface-2);
       color: var(--accent-strong);
@@ -378,7 +410,7 @@ th { color: var(--muted); font-weight: 600; }
     color: var(--text);
     font-weight: 650;
     font-size: 1rem;
-    &:hover { text-decoration: none; border-color: var(--accent); }
+    @include hover { text-decoration: none; border-color: var(--accent); }
     span {
       display: block;
       margin-top: 0.15rem;
@@ -410,12 +442,12 @@ th { color: var(--muted); font-weight: 600; }
     color: var(--accent-strong);
     font-size: 0.9063rem;
     font-weight: 650;
-    &:hover {
+    @include hover {
       text-decoration: none;
       border-color: var(--accent);
       color: var(--accent-strong);
     }
-    &:active { background: var(--surface-2); }
+    @include active { background: var(--surface-2); }
     span {
       display: inline-flex;
       align-items: center;
@@ -478,12 +510,12 @@ th { color: var(--muted); font-weight: 600; }
     font-weight: 550;
     font-size: 0.9688rem;
     line-height: 1.3;
-    &:hover {
+    @include hover {
       text-decoration: none;
       border-color: var(--accent);
       color: var(--accent-strong);
     }
-    &:active { background: var(--accent-soft); }
+    @include active { background: var(--accent-soft); }
   }
 }
 
@@ -540,7 +572,7 @@ th { color: var(--muted); font-weight: 600; }
     border-radius: var(--radius);
     color: var(--text);
     font-weight: 550;
-    &:hover {
+    @include hover {
       text-decoration: none;
       border-color: var(--accent);
       color: var(--accent-strong);
@@ -647,13 +679,19 @@ th { color: var(--muted); font-weight: 600; }
     transform: none;
     pointer-events: auto;
   }
-  &:hover, &:focus-visible {
+  &:focus-visible {
     opacity: 1;
     color: var(--accent-strong);
     border-color: var(--accent);
     text-decoration: none;
   }
-  &:active { background: var(--accent-soft); }
+  @include hover {
+    opacity: 1;
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+  @include active { background: var(--accent-soft); }
   &[hidden] { display: none; }
 }
 
