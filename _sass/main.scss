@@ -695,11 +695,51 @@ th { color: var(--muted); font-weight: 600; }
   &[hidden] { display: none; }
 }
 
+// ---------- Tap feedback ----------
+
+// Deliberate tap feedback, added by JS (.is-pressed) only when a press
+// turns out to be a tap rather than the start of a scroll. Pure CSS
+// :active can't tell the two apart on iOS, so it stays mouse-only above.
+.recipe-grid a.is-pressed, #results-container a.is-pressed,
+.quick-links a.is-pressed {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+.jump-bar a.is-pressed {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.nav-links a.is-pressed {
+  color: var(--text);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.nav-results a.is-pressed, .nav-results-all.is-pressed {
+  background: var(--surface-2);
+  color: var(--accent-strong);
+  text-decoration: none;
+}
+.brand.is-pressed { color: var(--accent-strong); text-decoration: none; }
+.back-to-top.is-pressed {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
 // ---------- Motion & print ----------
 
 @media (prefers-reduced-motion: no-preference) {
-  .recipe-grid a, .quick-links a, #results-container a, .jump-bar a {
-    transition: border-color 0.15s ease, color 0.15s ease;
+  .recipe-grid a, .quick-links a, #results-container a, .jump-bar a,
+  .nav-links a, .nav-results a, .nav-results-all {
+    transition: border-color 0.15s ease, color 0.15s ease,
+      background-color 0.15s ease, transform 0.1s ease;
+  }
+  .recipe-grid a.is-pressed, #results-container a.is-pressed,
+  .quick-links a.is-pressed, .jump-bar a.is-pressed {
+    transform: scale(0.98);
   }
 }
 @media (prefers-reduced-motion: reduce) {

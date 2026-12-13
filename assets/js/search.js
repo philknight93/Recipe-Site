@@ -301,3 +301,83 @@
     if (document.readyState === "complete") whenIdle();
     else window.addEventListener("load", whenIdle);
   })();
+
+  // Tap feedback for cards and other tappables. CSS :active can't tell a
+  // tap from the start of a scroll on iOS (it lights up whatever is under
+  // the thumb mid-scroll), so hover/active styles are mouse-only and this
+  // adds .is-pressed only for a deliberate press: it appears after a short
+  // delay, vanishes if the finger moves (scrolling) or the page scrolls,
+  // and lingers briefly after release so the tap visibly registers.
+  (function () {
+    var SELECTOR = ".recipe-grid a, .jump-bar a, .nav-links a, .brand, " +
+      ".quick-links a, .nav-results a, .nav-results-all, " +
+      "#results-container a, .back-to-top";
+    var pressed = null;
+    var startX = 0;
+    var startY = 0;
+    var showTimer = null;
+    var hideTimer = null;
+
+    function clearTimers() {
+      if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+    }
+    function release() {
+      clearTimers();
+      if (pressed) pressed.classList.remove("is-pressed");
+      pressed = null;
+    }
+    function show() {
+      showTimer = null;
+      if (pressed) pressed.classList.add("is-pressed");
+    }
+
+    document.addEventListener("pointerdown", function (event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      var link = event.target.closest ? event.target.closest(SELECTOR) : null;
+      if (!link) return;
+      release();
+      pressed = link;
+      startX = event.clientX;
+      startY = event.clientY;
+      // Brief delay: a scroll's first pointermove cancels before this
+      // fires, so scrolling never highlights anything.
+      showTimer = setTimeout(show, 60);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", function (event) {
+      if (!pressed) return;
+      if (Math.abs(event.clientX - startX) > 10 ||
+          Math.abs(event.clientY - startY) > 10) {
+        release();
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerup", function () {
+      if (!pressed) return;
+      // A quick tap may release before the show delay; flash the pressed
+      // state anyway and keep it a beat so the tap registers visually
+      // before navigation. Navigation itself is not delayed.
+      if (showTimer) { clearTimeout(showTimer); showTimer = null; show(); }
+      var link = pressed;
+      pressed = null;
+      hideTimer = setTimeout(function () {
+        link.classList.remove("is-pressed");
+        hideTimer = null;
+      }, 160);
+    }, { passive: true });
+
+    document.addEventListener("pointercancel", release, { passive: true });
+    window.addEventListener("scroll", function () {
+      if (pressed) release();
+    }, { passive: true });
+
+    // Keyboard: Enter on a focused card/link flashes the same feedback.
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" || event.repeat) return;
+      var link = event.target.closest ? event.target.closest(SELECTOR) : null;
+      if (!link) return;
+      link.classList.add("is-pressed");
+      setTimeout(function () { link.classList.remove("is-pressed"); }, 180);
+    });
+  })();
