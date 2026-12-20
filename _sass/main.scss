@@ -15,7 +15,6 @@
   --accent: #fbbf24;
   --accent-strong: #fcd34d;
   --accent-soft: #3d3220;
-  --header-bg: rgba(28, 26, 23, 0.88);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
   --radius: 10px;
   // Full sticky-header height, safe-area inset included: the offset the
@@ -50,6 +49,10 @@ html {
   // No grey flash/highlight box when tapping or scrolling on touch screens.
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  // Page colour on html as well as body: Safari samples it for its
+  // toolbar/status-bar tint and the overscroll area, so they match
+  // the header and page instead of flashing a different shade.
+  background: var(--bg);
 }
 
 body {
@@ -110,9 +113,16 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--header-bg);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  backdrop-filter: saturate(1.6) blur(14px);
+  // Opaque, with no backdrop-filter, on purpose. The header used to be
+  // translucent with a backdrop blur; on iOS/iPadOS 26 Safari lays its
+  // own scroll-edge blur over a sticky header like that once the page
+  // is scrolled, smearing the brand, links, and search into an empty
+  // frosted band. WebKit skips that effect for a full-width sticky
+  // bar with an opaque background and no backdrop-filter, and tints
+  // its own toolbar area with this colour instead. Same colour as the
+  // page, with the border below doing the separating, so it looks
+  // essentially as it did -- and cards no longer show through it.
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top);
 }
