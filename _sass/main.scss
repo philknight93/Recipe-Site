@@ -18,7 +18,15 @@
   --header-bg: rgba(28, 26, 23, 0.88);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
   --radius: 10px;
-  --header-h: 3.5rem;
+  // Full sticky-header height, safe-area inset included: the offset the
+  // sticky category headers stick at, and that jump links land below.
+  // These values are the no-JS fallback for the one-row layout below;
+  // search.js replaces this with the header's measured height, so the
+  // offset stays exact at every width, text size, and orientation
+  // instead of depending on the header never wrapping taller than a
+  // guessed constant (which hid the category headers under the nav on
+  // iPad-mini portrait and smaller iPhones).
+  --header-h: calc(3.5rem + env(safe-area-inset-top));
 }
 
 // Hover/active styles only where a real mouse/trackpad exists. On touch
@@ -120,10 +128,16 @@ a {
   display: flex;
   align-items: center;
   gap: 0.35rem 0.85rem;
-  flex-wrap: wrap;
+  // One row by default; the phone layout below opts back into wrapping
+  // for its intentional second (links) row. Wrapping here is what let
+  // the search bar drop to its own line at intermediate widths.
+  flex-wrap: nowrap;
 }
 
 .brand {
+  // Never shrink or wrap: the search field and link row absorb any
+  // shortage of width instead (see min-width: 0 on both below).
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -143,10 +157,17 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
+  // As a flex item of .site-nav this must be allowed to shrink below
+  // its content width; otherwise it forces the search bar onto its own
+  // line at intermediate widths (iPad portrait) instead of scrolling.
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+  // Links keep their full width and scroll as a row; they never
+  // squish or clip their labels.
+  li { flex: 0 0 auto; }
 
   a {
     display: inline-flex;
@@ -172,6 +193,10 @@ a {
 
 .nav-search {
   flex: 1 1 11rem;
+  // Without this the form cannot shrink below the input's intrinsic
+  // width, so on smaller iPhones it wrapped onto its own line and
+  // pushed the header a row taller than --header-h assumed.
+  min-width: 0;
   max-width: 22rem;
   margin-left: auto;
   order: 3;
@@ -300,10 +325,48 @@ a {
   font-size: 0.8125rem;
 }
 
+// Compact one-row nav: brand, links, and search share a single line.
+// Used at intermediate widths (iPad portrait, including iPad mini at
+// 744px, where the full-size row used to wrap the search bar onto a
+// second line) and on short landscape phones, where the two-row phone
+// header would eat too much of the height. Everything is tightened a
+// little so all four links and a usable search field fit without
+// scrolling; min-width: 0 above still lets search/links shrink rather
+// than wrap if text is enlarged.
+@mixin compact-nav {
+  :root { --header-h: calc(3.5rem + env(safe-area-inset-top)); }
+  .site-nav {
+    flex-wrap: nowrap;
+    gap: 0.35rem 0.5rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  .brand { font-size: 1rem; }
+  .nav-links {
+    order: 0;
+    flex-basis: auto;
+    margin: 0;
+    a { min-height: 40px; padding: 0.3rem 0.5rem; font-size: 0.875rem; }
+  }
+  // Shrink the search field before letting the link row scroll.
+  .nav-search { order: 3; flex: 1 3 10rem; max-width: 18rem; }
+}
+
+@media (min-width: 44.0625rem) and (max-width: 60rem) {
+  @include compact-nav;
+}
+
+// Phones (portrait, and narrow landscape): brand + search on the first
+// row, links as a scrollable second row. The search field shrinks
+// instead of wrapping, so this stays exactly two rows even at 280px.
+// Its flex-basis is deliberately small: flex line-breaking uses the
+// basis, not the shrunk size, so a larger basis would wrap the search
+// onto its own line before shrinking ever got a chance. It still
+// grows to fill the row (flex-grow: 1 from the base rule).
 @media (max-width: 44rem) {
-  :root { --header-h: 6.1rem; }
-  .site-nav { padding-top: 0.35rem; padding-bottom: 0.35rem; }
-  .nav-search { order: 2; max-width: none; }
+  :root { --header-h: calc(6.1125rem + env(safe-area-inset-top)); }
+  .site-nav { flex-wrap: wrap; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+  .nav-search { order: 2; flex-basis: 5rem; max-width: none; }
   .nav-links {
     order: 3;
     flex-basis: 100%;
@@ -311,6 +374,20 @@ a {
     a { min-height: 38px; padding: 0.25rem 0.6rem; font-size: 0.9063rem; }
   }
   .brand { font-size: 1.05rem; }
+}
+
+// Very narrow screens (320px and below, split-view slivers): give the
+// search field a little more of the row.
+@media (max-width: 20rem) {
+  .site-nav { gap: 0.35rem 0.5rem; }
+  .brand { font-size: 0.98rem; }
+}
+
+// Short landscape screens with room for one row (e.g. a smaller iPhone
+// turned sideways, 667px wide): reclaim the second header row.
+@media (orientation: landscape) and (min-width: 40rem) and
+    (max-width: 44rem) and (max-height: 30rem) {
+  @include compact-nav;
 }
 
 // ---------- Page frame ----------
@@ -467,14 +544,15 @@ th { color: var(--muted); font-weight: 600; }
 
 .category {
   // Jump links land the section top (and its sticky header) right
-  // below the sticky nav bar.
-  scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top));
+  // below the sticky nav bar. --header-h already includes the
+  // safe-area inset (and is synced to the measured header height).
+  scroll-margin-top: var(--header-h);
   margin-top: 1.15rem;
 }
 
 .category > h2 {
   position: sticky;
-  top: calc(var(--header-h) + env(safe-area-inset-top));
+  top: var(--header-h);
   z-index: 5;
   display: flex;
   align-items: center;
@@ -579,6 +657,18 @@ th { color: var(--muted); font-weight: 600; }
     }
   }
   .no-results { color: var(--muted); padding: 0.4rem 0; }
+}
+
+// Phone widths get exactly two card columns. The auto-fill rule above
+// only reaches two columns at ~430px and up (two 11rem tracks plus the
+// gap do not fit a 375px screen), so smaller iPhones fell back to one
+// long column; minmax(0, 1fr) lets long titles wrap inside the card
+// instead of widening the track. Above 35rem auto-fill already gives
+// two, then three, columns on its own, so leave it alone there.
+@media (max-width: 35rem) {
+  .recipe-grid, #results-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 // ---------- Recipe pages ----------

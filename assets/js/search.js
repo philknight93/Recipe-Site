@@ -1,5 +1,6 @@
 // Recipe search, used by the nav-bar search on every page and by the
-// standalone search page, plus the site-wide back-to-top button. search.json is fetched lazily on first use so
+// standalone search page, plus the site-wide back-to-top button and
+// the sticky-header height sync. search.json is fetched lazily on first use so
 // ordinary page loads stay fast. Results are built with
 // textContent/createElement, never innerHTML, so recipe titles cannot
 // inject markup.
@@ -194,6 +195,36 @@
     });
   }
 })();
+
+  // Keep --header-h equal to the sticky header's measured height.
+  // The stylesheet's values are only a no-JS fallback: at some widths
+  // (iPad-mini portrait, smaller iPhones) the header used to wrap a
+  // row taller than the assumed constant, so sticky category headers
+  // stuck underneath the nav and looked like they had vanished, and
+  // jump links landed hidden under it too. Measuring the real header
+  // (safe-area inset included) keeps the offset exact at every width,
+  // text size, and orientation. Changing the variable cannot change
+  // the header's own height, so the observer cannot loop.
+  (function () {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var last = 0;
+    function sync() {
+      var height = header.getBoundingClientRect().height;
+      if (height > 0 && Math.abs(height - last) > 0.5) {
+        last = height;
+        document.documentElement.style.setProperty(
+          "--header-h", height + "px");
+      }
+    }
+    sync();
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(sync).observe(header);
+    } else {
+      window.addEventListener("resize", sync);
+      window.addEventListener("orientationchange", sync);
+    }
+  })();
 
   // Same-page anchor links (category jump chips, skip link): scroll in
   // place instead of letting the browser perform a hash navigation, which
