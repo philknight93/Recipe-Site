@@ -17,8 +17,9 @@
   --accent-soft: #3d3220;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
   --radius: 10px;
-  // Full sticky-header height, safe-area inset included: the offset the
-  // sticky category headers stick at, and that jump links land below.
+  // Full fixed-header height, safe-area inset included: the body
+  // padding that clears the fixed menu, the offset the category bar
+  // sits at, and the offset jump links land below.
   // These values are the no-JS fallback for the one-row layout below;
   // search.js replaces this with the header's measured height, so the
   // offset stays exact at every width, text size, and orientation
@@ -57,6 +58,9 @@ html {
 
 body {
   margin: 0;
+  // Clear the fixed menu bar (see .site-header): it is out of flow, so
+  // the page reserves exactly its measured height at the top.
+  padding-top: var(--header-h);
   font: 1rem/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--text);
@@ -110,18 +114,22 @@ a {
 // ---------- Header / navigation / nav search ----------
 
 .site-header {
-  position: sticky;
+  // Fixed, not sticky, on purpose. Safari 26 has a WebKit bug
+  // (bugs.webkit.org/298709) where a sticky element disappears once
+  // the page is scrolled past a certain threshold -- the menu simply
+  // vanished deep in a listing, and while the header still had a
+  // backdrop-filter blur, the blur stayed behind as an empty frosted
+  // band. A fixed bar is not affected, so the menu is always present
+  // no matter how far the page is scrolled; body padding-top above
+  // reserves its space. Opaque with no backdrop-filter for the same
+  // reason: no blur layer for Safari to smear, and it tints its own
+  // toolbar area with this colour. Same colour as the page, with the
+  // border below doing the separating.
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
-  // Opaque, with no backdrop-filter, on purpose. The header used to be
-  // translucent with a backdrop blur; on iOS/iPadOS 26 Safari lays its
-  // own scroll-edge blur over a sticky header like that once the page
-  // is scrolled, smearing the brand, links, and search into an empty
-  // frosted band. WebKit skips that effect for a full-width sticky
-  // bar with an opaque background and no backdrop-filter, and tints
-  // its own toolbar area with this colour instead. Same colour as the
-  // page, with the border below doing the separating, so it looks
-  // essentially as it did -- and cards no longer show through it.
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top);
@@ -553,17 +561,18 @@ th { color: var(--muted); font-weight: 600; }
 }
 
 .category {
-  // Jump links land the section top (and its sticky header) right
-  // below the sticky nav bar. --header-h already includes the
-  // safe-area inset (and is synced to the measured header height).
+  // Jump links land the section top right below the fixed menu bar.
+  // --header-h already includes the safe-area inset (and is synced
+  // to the measured header height).
   scroll-margin-top: var(--header-h);
   margin-top: 1.15rem;
 }
 
 .category > h2 {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 5;
+  // Not position: sticky: Safari 26 drops sticky elements past a
+  // scroll threshold (see .site-header). The heading itself stays in
+  // flow; once it scrolls under the menu, search.js shows the fixed
+  // .category-bar below in its place, naming the current category.
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -574,6 +583,41 @@ th { color: var(--muted); font-weight: 600; }
     content: "";
     flex: 1;
     border-top: 1px solid var(--border);
+  }
+}
+
+// Fixed stand-in for the category heading while its section is being
+// scrolled through. Styled to match .category > h2 exactly (same
+// size, padding, and rule line, aligned to the same container), so it
+// appears seamlessly where the heading slid under the menu. Markup
+// is in _includes/recipe-listing.html; search.js toggles it. It is
+// decorative duplication of the real heading, hence aria-hidden.
+.category-bar {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: var(--bg);
+  // No display property here: the hidden attribute must win when
+  // search.js hides the bar.
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0.55rem max(0.85rem, env(safe-area-inset-right)) 0.45rem
+      max(0.85rem, env(safe-area-inset-left));
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--border);
+    }
   }
 }
 
@@ -755,8 +799,8 @@ th { color: var(--muted); font-weight: 600; }
   position: fixed;
   right: calc(1rem + env(safe-area-inset-right));
   bottom: calc(1rem + env(safe-area-inset-bottom));
-  // Below the sticky header (10) and search dropdown (30), above the
-  // sticky category headers (5) and page content.
+  // Below the fixed header (10) and search dropdown (30), above the
+  // category bar (5) and page content.
   z-index: 8;
   display: inline-flex;
   align-items: center;
@@ -848,8 +892,9 @@ th { color: var(--muted); font-weight: 600; }
 }
 
 @media print {
-  .site-header, .site-footer, .skip-link, .jump-bar, .back-to-top { display: none; }
-  body { background: #fff; color: #000; font-size: 12pt; }
+  .site-header, .site-footer, .skip-link, .jump-bar, .back-to-top,
+  .category-bar { display: none; }
+  body { background: #fff; color: #000; font-size: 12pt; padding-top: 0; }
   main { padding: 0; }
   a { color: #000; }
 }

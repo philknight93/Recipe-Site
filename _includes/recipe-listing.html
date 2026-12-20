@@ -25,6 +25,13 @@
   {% endfor %}
 </nav>
 {% endif %}
+{% comment %}
+  Fixed category bar: search.js shows this under the menu, naming the
+  current category, once that category's heading has scrolled under
+  the menu. It duplicates the real heading visually only, so it is
+  hidden from assistive tech and starts hidden (no-JS: never shows).
+{% endcomment %}
+<div class="category-bar" aria-hidden="true" hidden><span></span></div>
 {% for category in categories %}
   {% assign matches = "" | split: "" %}
   {% for recipe in include.recipes %}

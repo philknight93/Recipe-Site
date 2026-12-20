@@ -1,6 +1,7 @@
 // Recipe search, used by the nav-bar search on every page and by the
-// standalone search page, plus the site-wide back-to-top button and
-// the sticky-header height sync. search.json is fetched lazily on first use so
+// standalone search page, plus the site-wide back-to-top button, the
+// fixed-header height sync, and the category bar on listing pages.
+// search.json is fetched lazily on first use so
 // ordinary page loads stay fast. Results are built with
 // textContent/createElement, never innerHTML, so recipe titles cannot
 // inject markup.
@@ -196,15 +197,15 @@
   }
 })();
 
-  // Keep --header-h equal to the sticky header's measured height.
+  // Keep --header-h equal to the fixed header's measured height.
   // The stylesheet's values are only a no-JS fallback: at some widths
   // (iPad-mini portrait, smaller iPhones) the header used to wrap a
-  // row taller than the assumed constant, so sticky category headers
-  // stuck underneath the nav and looked like they had vanished, and
-  // jump links landed hidden under it too. Measuring the real header
-  // (safe-area inset included) keeps the offset exact at every width,
-  // text size, and orientation. Changing the variable cannot change
-  // the header's own height, so the observer cannot loop.
+  // row taller than the assumed constant, so content and category
+  // headers hid underneath the nav and jump links landed under it
+  // too. Measuring the real header (safe-area inset included) keeps
+  // the body padding, category-bar offset, and jump landing exact at
+  // every width, text size, and orientation. Changing the variable
+  // cannot change the header's own height, so the observer cannot loop.
   (function () {
     var header = document.querySelector(".site-header");
     if (!header) return;
@@ -224,6 +225,62 @@
       window.addEventListener("resize", sync);
       window.addEventListener("orientationchange", sync);
     }
+  })();
+
+  // Category bar on listing pages. The category headings cannot use
+  // position: sticky -- Safari 26 makes sticky elements disappear
+  // past a scroll threshold (bugs.webkit.org/298709), which took the
+  // menu with it when the menu was sticky too. Instead the menu is
+  // fixed (CSS) and this shows a fixed bar under it naming the
+  // category whose heading has scrolled under the menu, for as long
+  // as that section is still passing underneath. It hides again at
+  // the section's end (the next heading is arriving in flow) and
+  // when scrolling back up to the real heading, so the two never
+  // show at once. The bar is fixed, so it only toggles at section
+  // boundaries -- no per-frame positioning to jitter while scrolling.
+  (function () {
+    var bar = document.querySelector(".category-bar");
+    var header = document.querySelector(".site-header");
+    if (!bar || !header) return;
+    var label = bar.querySelector("span");
+    var sections = Array.prototype.slice.call(
+      document.querySelectorAll(".category")).map(function (section) {
+        return { section: section, heading: section.querySelector("h2") };
+      }).filter(function (entry) { return entry.heading; });
+    if (!sections.length) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var headerH = header.getBoundingClientRect().height;
+      var current = null;
+      sections.forEach(function (entry) {
+        var headingTop = entry.heading.getBoundingClientRect().top;
+        var sectionBottom = entry.section.getBoundingClientRect().bottom;
+        // Heading has reached the menu, and the section still extends
+        // below where the bar sits (bar height ~= heading height).
+        if (headingTop <= headerH + 1 &&
+            sectionBottom > headerH + entry.heading.offsetHeight + 1) {
+          current = entry;
+        }
+      });
+      if (current) {
+        var text = current.heading.textContent;
+        if (label.textContent !== text) label.textContent = text;
+        if (bar.hidden) bar.hidden = false;
+      } else if (!bar.hidden) {
+        bar.hidden = true;
+      }
+    }
+    function queue() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("orientationchange", queue);
+    update();
   })();
 
   // Same-page anchor links (category jump chips, skip link): scroll in
